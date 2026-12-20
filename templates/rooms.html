@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head><title>Manage rooms</title></head>
+<body>
+<h1>Manage Rooms</h1>
+<a href="/bookings">Back to bookings</a>
+<table border="1">
+<tr><th>Room</th><th></th></tr>
+{% for r in rooms %}
+<tr>
+<td>{{ r[1] }}</td>
+<td>
+<form method="POST" action="/rooms/delete/{{ r[0] }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button type="submit">Delete</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</table>
+<h2>Add a room</h2>
+<form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Room name:</label><br>
+<input type="text" name="name"><br><br>
+<button type="submit">Add</button>
+</form>
+{% if message %}
+<p>{{ message }}</p>
+{% endif %}
+</body>
+</html>

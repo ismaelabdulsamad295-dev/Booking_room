@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head><title>Book a room</title></head>
+<body>
+<h1>Book a Study Room</h1>
+<a href="/bookings">Back to bookings</a>
+<form method="POST">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Room:</label><br>
+<select name="room">
+{% for r in rooms %}
+<option>{{ r }}</option>
+{% endfor %}
+</select><br><br>
+<label>Date (YYYY-MM-DD):</label><br>
+<input type="text" name="day"><br><br>
+<label>Time slot:</label><br>
+<select name="slot">
+{% for s in slots %}
+<option>{{ s }}</option>
+{% endfor %}
+</select><br><br>
+<label>Note (private):</label><br>
+<input type="text" name="note"><br><br>
+<button type="submit">Book</button>
+</form>
+{% if message %}
+<p>{{ message }}</p>
+{% endif %}
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><title>Bookings</title></head>
+<body>
+<h1>Campus Study Room Booking</h1>
+<p>Logged in as {{ user }} ({{ role }})</p>
+<a href="/bookings">Bookings</a> |
+<a href="/book">Book a room</a> |
+{% if role == "staff" %}<a href="/rooms">Manage rooms</a> |{% endif %}
+<a href="/logout">Logout</a>
+{% if role == "staff" %}
+<h2>All bookings</h2>
+{% else %}
+<h2>My bookings</h2>
+{% endif %}
+<table border="1">
+<tr><th>ID</th><th>Student</th><th>Room</th><th>Date</th><th>Time</th><th>Note</th><th></th></tr>
+{% for b in items %}
+<tr>
+<td>{{ b.id }}</td>
+<td>{{ b.user }}</td>
+<td>{{ b.room }}</td>
+<td>{{ b.day }}</td>
+<td>{{ b.slot }}</td>
+<td>{{ b.note }}</td>
+<td>
+<form method="POST" action="/cancel/{{ b.id }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button type="submit">Cancel</button>
+</form>
+</td>
+</tr>
+{% endfor %}
+</table>
+</body>
+</html>
