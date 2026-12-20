@@ -26,7 +26,7 @@ def count_bookings(booking_id):
 def test_correct_password_logs_in():
     client = fresh()
     r = login(client, "sara", "green-tiger-lake")
-    assert b"My bookings" in r.data
+    assert b"THIS WILL FAIL" in r.data
 
 
 def test_wrong_password_is_refused():
