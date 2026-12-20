@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: myapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: myapp
+  template:
+    metadata:
+      labels:
+        app: myapp
+    spec:
+      containers:
+        - name: myapp
+          image: myapp:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: SECRET_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: booking-secrets
+                  key: SECRET_KEY
+            - name: PORTAL_DATA_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: booking-secrets
+                  key: PORTAL_DATA_KEY
+            - name: CSRF_PROTECTION
+              value: "on"
+            - name: SECURITY_HEADERS
+              value: "on"
+            - name: RATE_LIMIT
+              value: "on"
