@@ -34,6 +34,31 @@ python3 app.py
 
 Open http://127.0.0.1:5001 (we use port 5001 because on a Mac port 5000 is used by AirPlay).
 
+## Run with Docker
+
+Build the image:
+
+```
+docker build -t myapp:v1 .
+```
+
+Run the container (the `.env` file gives the secret keys at run time):
+
+```
+docker run -p 5000:5000 --env-file .env myapp:v1
+```
+
+Then open http://localhost:5000 and log in.
+
+The `.dockerignore` keeps `.env`, `.git` and `venv` out of the image. To check the image
+has no secrets:
+
+```
+docker run --rm myapp:v1 ls -a
+```
+
+`.env` should not appear in the list.
+
 ## Test accounts
 
 | Username | Password               | Role    |
